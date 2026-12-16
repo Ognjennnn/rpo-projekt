@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPO Projekt – Upravljanje stavb</title>
+</head>
+<body>
+  <h1>RPO Projekt – Upravljanje stavb</h1>
+  <p id="status">Preverjanje povezave z bazo ...</p>
+
+  <script>
+    fetch("/api/health")
+      .then((res) => res.json())
+      .then((data) => {
+        document.getElementById("status").textContent =
+          data.status === "ok"
+            ? "Povezava uspešna (Flask in MySQL delujeta)."
+            : `Napaka: ${data.details}`;
+      })
+      .catch(() => {
+        document.getElementById("status").textContent = "Napaka pri povezavi s strežnikom.";
+      });
+  </script>
+</body>
+</html>
