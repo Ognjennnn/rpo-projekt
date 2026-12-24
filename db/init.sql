@@ -44,11 +44,11 @@ CREATE TABLE IF NOT EXISTS `rpo_db`.`STAN` (
   `povrsina_m2` DECIMAL(6,2) NOT NULL,
   `ZGRADA_ID` INT NOT NULL,
   PRIMARY KEY (`ID`),
-  INDEX `fk_STANOVI_ZGRADE_idx` (`ZGRADE_ID` ) ,
-  UNIQUE INDEX `uq_stan_zgrada_broj` (`ZGRADE_ID` , `broj_stana` ) ,
-  UNIQUE INDEX `uq_stan_id_zgrada` (`ID` , `ZGRADE_ID` ) ,
+  INDEX `fk_STANOVI_ZGRADA_IDx` (`ZGRADA_ID` ) ,
+  UNIQUE INDEX `uq_stan_zgrada_broj` (`ZGRADA_ID` , `broj_stana` ) ,
+  UNIQUE INDEX `uq_stan_id_zgrada` (`ID` , `ZGRADA_ID` ) ,
   CONSTRAINT `fk_STANOVI_ZGRADE`
-    FOREIGN KEY (`ZGRADE_ID`)
+    FOREIGN KEY (`ZGRADA_ID`)
     REFERENCES `rpo_db`.`ZGRADA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
