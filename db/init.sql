@@ -8,22 +8,21 @@ SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
 
 -- -----------------------------------------------------
--- Schema mydb
+-- Schema rpo_db
 -- -----------------------------------------------------
-DROP SCHEMA IF EXISTS `mydb` ;
 
 -- -----------------------------------------------------
--- Schema mydb
+-- Schema rpo_db
 -- -----------------------------------------------------
-CREATE SCHEMA IF NOT EXISTS `mydb` DEFAULT CHARACTER SET utf8mb4 ;
-USE `mydb` ;
+CREATE SCHEMA IF NOT EXISTS `rpo_db` DEFAULT CHARACTER SET utf8mb4 ;
+USE `rpo_db` ;
 
 -- -----------------------------------------------------
--- Table `mydb`.`ZGRADA`
+-- Table `rpo_db`.`ZGRADA`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`ZGRADA` ;
+DROP TABLE IF EXISTS `rpo_db`.`ZGRADA` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`ZGRADA` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`ZGRADA` (
   `ID` INT NOT NULL AUTO_INCREMENT,
   `naziv` VARCHAR(100) NOT NULL,
   `adresa` VARCHAR(150) NOT NULL,
@@ -34,11 +33,11 @@ ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`STAN`
+-- Table `rpo_db`.`STAN`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`STAN` ;
+DROP TABLE IF EXISTS `rpo_db`.`STAN` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`STAN` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`STAN` (
   `ID` INT NOT NULL AUTO_INCREMENT,
   `broj_stana` VARCHAR(10) NOT NULL,
   `sprat` INT NULL,
@@ -50,17 +49,17 @@ CREATE TABLE IF NOT EXISTS `mydb`.`STAN` (
   UNIQUE INDEX `uq_stan_id_zgrada` (`ID` , `ZGRADE_ID` ) ,
   CONSTRAINT `fk_STANOVI_ZGRADE`
     FOREIGN KEY (`ZGRADE_ID`)
-    REFERENCES `mydb`.`ZGRADA` (`ID`)
+    REFERENCES `rpo_db`.`ZGRADA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 -- -----------------------------------------------------
--- Table `mydb`.`UPRAVNIK`
+-- Table `rpo_db`.`UPRAVNIK`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`UPRAVNIK` ;
+DROP TABLE IF EXISTS `rpo_db`.`UPRAVNIK` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`UPRAVNIK` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`UPRAVNIK` (
   `ID` INT NOT NULL AUTO_INCREMENT,
   `ime` VARCHAR(50) NOT NULL,
   `prezime` VARCHAR(50) NOT NULL,
@@ -72,11 +71,11 @@ ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`UPRAVLJANJE`
+-- Table `rpo_db`.`UPRAVLJANJE`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`UPRAVLJANJE` ;
+DROP TABLE IF EXISTS `rpo_db`.`UPRAVLJANJE` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`UPRAVLJANJE` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`UPRAVLJANJE` (
   `ZGRADA_ID` INT NOT NULL,
   `UPRAVNIK_ID` INT NOT NULL,
   INDEX `fk_ZGRADA_has_UPRAVNIK_UPRAVNIK1_idx` (`UPRAVNIK_ID` ) ,
@@ -84,22 +83,22 @@ CREATE TABLE IF NOT EXISTS `mydb`.`UPRAVLJANJE` (
   PRIMARY KEY (`UPRAVNIK_ID`, `ZGRADA_ID`),
   CONSTRAINT `fk_ZGRADA_has_UPRAVNIK_ZGRADA1`
     FOREIGN KEY (`ZGRADA_ID`)
-    REFERENCES `mydb`.`ZGRADA` (`ID`)
+    REFERENCES `rpo_db`.`ZGRADA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_ZGRADA_has_UPRAVNIK_UPRAVNIK1`
     FOREIGN KEY (`UPRAVNIK_ID`)
-    REFERENCES `mydb`.`UPRAVNIK` (`ID`)
+    REFERENCES `rpo_db`.`UPRAVNIK` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 -- -----------------------------------------------------
--- Table `mydb`.`UGOVOR`
+-- Table `rpo_db`.`UGOVOR`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`UGOVOR` ;
+DROP TABLE IF EXISTS `rpo_db`.`UGOVOR` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`UGOVOR` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`UGOVOR` (
   `ID` INT NOT NULL AUTO_INCREMENT,
   `datum_od` DATE NOT NULL,
   `datum_do` DATE NOT NULL,
@@ -114,18 +113,18 @@ CREATE TABLE IF NOT EXISTS `mydb`.`UGOVOR` (
   INDEX `fk_UGOVOR_STAN1_idx` (`STAN_ID` ) ,
   CONSTRAINT `fk_UGOVOR_STAN1`
     FOREIGN KEY (`STAN_ID`)
-    REFERENCES `mydb`.`STAN` (`ID`)
+    REFERENCES `rpo_db`.`STAN` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`STANAR_NALOG`
+-- Table `rpo_db`.`STANAR_NALOG`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`STANAR_NALOG` ;
+DROP TABLE IF EXISTS `rpo_db`.`STANAR_NALOG` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`STANAR_NALOG` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`STANAR_NALOG` (
   `ID` INT NOT NULL AUTO_INCREMENT,
   `email` VARCHAR(120) NOT NULL,
   `lozinka_hash` VARCHAR(255) NOT NULL,
@@ -139,18 +138,18 @@ CREATE TABLE IF NOT EXISTS `mydb`.`STANAR_NALOG` (
   UNIQUE INDEX `UGOVOR_ID_UNIQUE` (`UGOVOR_ID` ) ,
   CONSTRAINT `fk_STANAR_NALOG_UGOVOR1`
     FOREIGN KEY (`UGOVOR_ID`)
-    REFERENCES `mydb`.`UGOVOR` (`ID`)
+    REFERENCES `rpo_db`.`UGOVOR` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`PRIJAVA`
+-- Table `rpo_db`.`PRIJAVA`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`PRIJAVA` ;
+DROP TABLE IF EXISTS `rpo_db`.`PRIJAVA` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`PRIJAVA` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`PRIJAVA` (
   `ID` INT NOT NULL AUTO_INCREMENT,
   `tip` ENUM('ponasanje', 'kvar') NOT NULL,
   `naslov` VARCHAR(150) NOT NULL,
@@ -167,28 +166,28 @@ CREATE TABLE IF NOT EXISTS `mydb`.`PRIJAVA` (
   INDEX `fk_PRIJAVA_STAN2_idx` (`PRIJAVLJEN_STAN_ID` ) ,
   CONSTRAINT `fk_PRIJAVA_ZGRADA1`
     FOREIGN KEY (`ZGRADA_ID`)
-    REFERENCES `mydb`.`ZGRADA` (`ID`)
+    REFERENCES `rpo_db`.`ZGRADA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_PRIJAVA_STAN1`
     FOREIGN KEY (`AUTOR_STAN_ID`)
-    REFERENCES `mydb`.`STAN` (`ID`)
+    REFERENCES `rpo_db`.`STAN` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_PRIJAVA_STAN2`
     FOREIGN KEY (`PRIJAVLJEN_STAN_ID`)
-    REFERENCES `mydb`.`STAN` (`ID`)
+    REFERENCES `rpo_db`.`STAN` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`GLAS_PRIJAVE`
+-- Table `rpo_db`.`GLAS_PRIJAVE`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`GLAS_PRIJAVE` ;
+DROP TABLE IF EXISTS `rpo_db`.`GLAS_PRIJAVE` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`GLAS_PRIJAVE` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`GLAS_PRIJAVE` (
   `slaze_se` TINYINT NOT NULL,
   `vreme` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `PRIJAVA_ID` INT NOT NULL,
@@ -198,23 +197,23 @@ CREATE TABLE IF NOT EXISTS `mydb`.`GLAS_PRIJAVE` (
   INDEX `fk_GLAS_PRIJAVE_STAN1_idx` (`STAN_ID` ) ,
   CONSTRAINT `fk_GLAS_PRIJAVE_PRIJAVA1`
     FOREIGN KEY (`PRIJAVA_ID`)
-    REFERENCES `mydb`.`PRIJAVA` (`ID`)
+    REFERENCES `rpo_db`.`PRIJAVA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_GLAS_PRIJAVE_STAN1`
     FOREIGN KEY (`STAN_ID`)
-    REFERENCES `mydb`.`STAN` (`ID`)
+    REFERENCES `rpo_db`.`STAN` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`PROMENA_STATUSA`
+-- Table `rpo_db`.`PROMENA_STATUSA`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`PROMENA_STATUSA` ;
+DROP TABLE IF EXISTS `rpo_db`.`PROMENA_STATUSA` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`PROMENA_STATUSA` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`PROMENA_STATUSA` (
   `ID` INT NOT NULL AUTO_INCREMENT,
   `stari_status` ENUM('otvorena', 'u_obradi', 'razgovor_obavljen', 'resena', 'zatvorena', 'sakrivena') NULL,
   `novi_status` ENUM('otvorena', 'u_obradi', 'razgovor_obavljen', 'resena', 'zatvorena', 'sakrivena') NOT NULL,
@@ -227,23 +226,23 @@ CREATE TABLE IF NOT EXISTS `mydb`.`PROMENA_STATUSA` (
   INDEX `fk_PROMENA_STATUSA_UPRAVNIK1_idx` (`UPRAVNIK_ID` ) ,
   CONSTRAINT `fk_PROMENA_STATUSA_PRIJAVA1`
     FOREIGN KEY (`PRIJAVA_ID`)
-    REFERENCES `mydb`.`PRIJAVA` (`ID`)
+    REFERENCES `rpo_db`.`PRIJAVA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_PROMENA_STATUSA_UPRAVNIK1`
     FOREIGN KEY (`UPRAVNIK_ID`)
-    REFERENCES `mydb`.`UPRAVNIK` (`ID`)
+    REFERENCES `rpo_db`.`UPRAVNIK` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`SASTANAK`
+-- Table `rpo_db`.`SASTANAK`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`SASTANAK` ;
+DROP TABLE IF EXISTS `rpo_db`.`SASTANAK` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`SASTANAK` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`SASTANAK` (
   `ID` INT NOT NULL AUTO_INCREMENT,
   `naslov` VARCHAR(150) NOT NULL,
   `datum_vreme` DATETIME NOT NULL,
@@ -259,28 +258,28 @@ CREATE TABLE IF NOT EXISTS `mydb`.`SASTANAK` (
   INDEX `fk_SASTANAK_PRIJAVA1_idx` (`PRIJAVA_ID` ) ,
   CONSTRAINT `fk_SASTANAK_ZGRADA1`
     FOREIGN KEY (`ZGRADA_ID`)
-    REFERENCES `mydb`.`ZGRADA` (`ID`)
+    REFERENCES `rpo_db`.`ZGRADA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_SASTANAK_UPRAVNIK1`
     FOREIGN KEY (`UPRAVNIK_ID`)
-    REFERENCES `mydb`.`UPRAVNIK` (`ID`)
+    REFERENCES `rpo_db`.`UPRAVNIK` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_SASTANAK_PRIJAVA1`
     FOREIGN KEY (`PRIJAVA_ID`)
-    REFERENCES `mydb`.`PRIJAVA` (`ID`)
+    REFERENCES `rpo_db`.`PRIJAVA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`TACKA_DNEVNOG_REDA`
+-- Table `rpo_db`.`TACKA_DNEVNOG_REDA`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`TACKA_DNEVNOG_REDA` ;
+DROP TABLE IF EXISTS `rpo_db`.`TACKA_DNEVNOG_REDA` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`TACKA_DNEVNOG_REDA` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`TACKA_DNEVNOG_REDA` (
   `ID` INT NOT NULL AUTO_INCREMENT,
   `redni_broj` INT NOT NULL,
   `naslov` VARCHAR(150) NOT NULL,
@@ -297,28 +296,28 @@ CREATE TABLE IF NOT EXISTS `mydb`.`TACKA_DNEVNOG_REDA` (
   INDEX `fk_TACKA_DNEVNOG_REDA_STAN1_idx` (`PREDLOZIO_STAN_ID` ) ,
   CONSTRAINT `fk_TACKA_DNEVNOG_REDA_SASTANAK1`
     FOREIGN KEY (`SASTANAK_ID`)
-    REFERENCES `mydb`.`SASTANAK` (`ID`)
+    REFERENCES `rpo_db`.`SASTANAK` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_TACKA_DNEVNOG_REDA_PRIJAVA1`
     FOREIGN KEY (`PRIJAVA_ID`)
-    REFERENCES `mydb`.`PRIJAVA` (`ID`)
+    REFERENCES `rpo_db`.`PRIJAVA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_TACKA_DNEVNOG_REDA_STAN1`
     FOREIGN KEY (`PREDLOZIO_STAN_ID`)
-    REFERENCES `mydb`.`STAN` (`ID`)
+    REFERENCES `rpo_db`.`STAN` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`PRISUSTVO_SASTANKA`
+-- Table `rpo_db`.`PRISUSTVO_SASTANKA`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`PRISUSTVO_SASTANKA` ;
+DROP TABLE IF EXISTS `rpo_db`.`PRISUSTVO_SASTANKA` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`PRISUSTVO_SASTANKA` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`PRISUSTVO_SASTANKA` (
   `prisutan` TINYINT NOT NULL DEFAULT 0,
   `zapsano_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `SASTANAK_ID` INT NOT NULL,
@@ -329,23 +328,23 @@ CREATE TABLE IF NOT EXISTS `mydb`.`PRISUSTVO_SASTANKA` (
   INDEX `fk_PRISUSTVO_SASTANKA_STAN1_idx` (`STAN_ID` ) ,
   CONSTRAINT `fk_PRISUSTVO_SASTANKA_SASTANAK1`
     FOREIGN KEY (`SASTANAK_ID`)
-    REFERENCES `mydb`.`SASTANAK` (`ID`)
+    REFERENCES `rpo_db`.`SASTANAK` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_PRISUSTVO_SASTANKA_STAN1`
     FOREIGN KEY (`STAN_ID`)
-    REFERENCES `mydb`.`STAN` (`ID`)
+    REFERENCES `rpo_db`.`STAN` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`GLAS_TACKE`
+-- Table `rpo_db`.`GLAS_TACKE`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`GLAS_TACKE` ;
+DROP TABLE IF EXISTS `rpo_db`.`GLAS_TACKE` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`GLAS_TACKE` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`GLAS_TACKE` (
   `glas` ENUM('za', 'protiv', 'uzdrzan') NOT NULL,
   `vreme` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `TACKA_DNEVNOG_REDA_ID` INT NOT NULL,
@@ -354,23 +353,23 @@ CREATE TABLE IF NOT EXISTS `mydb`.`GLAS_TACKE` (
   INDEX `fk_GLAS_TACKE_STAN1_idx` (`STAN_ID` ) ,
   CONSTRAINT `fk_GLAS_TACKE_TACKA_DNEVNOG_REDA1`
     FOREIGN KEY (`TACKA_DNEVNOG_REDA_ID`)
-    REFERENCES `mydb`.`TACKA_DNEVNOG_REDA` (`ID`)
+    REFERENCES `rpo_db`.`TACKA_DNEVNOG_REDA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_GLAS_TACKE_STAN1`
     FOREIGN KEY (`STAN_ID`)
-    REFERENCES `mydb`.`STAN` (`ID`)
+    REFERENCES `rpo_db`.`STAN` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`OBAVEZA`
+-- Table `rpo_db`.`OBAVEZA`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`OBAVEZA` ;
+DROP TABLE IF EXISTS `rpo_db`.`OBAVEZA` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`OBAVEZA` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`OBAVEZA` (
   `ID` INT NOT NULL AUTO_INCREMENT,
   `naziv` VARCHAR(150) NOT NULL,
   `opis` TEXT NULL,
@@ -389,33 +388,33 @@ CREATE TABLE IF NOT EXISTS `mydb`.`OBAVEZA` (
   INDEX `fk_OBAVEZA_UPRAVNIK1_idx` (`UPRAVNIK_ID` ) ,
   CONSTRAINT `fk_OBAVEZA_ZGRADA1`
     FOREIGN KEY (`ZGRADA_ID`)
-    REFERENCES `mydb`.`ZGRADA` (`ID`)
+    REFERENCES `rpo_db`.`ZGRADA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_OBAVEZA_PRIJAVA1`
     FOREIGN KEY (`PRIJAVA_ID`)
-    REFERENCES `mydb`.`PRIJAVA` (`ID`)
+    REFERENCES `rpo_db`.`PRIJAVA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_OBAVEZA_TACKA_DNEVNOG_REDA1`
     FOREIGN KEY (`TACKA_DNEVNOG_REDA_ID`)
-    REFERENCES `mydb`.`TACKA_DNEVNOG_REDA` (`ID`)
+    REFERENCES `rpo_db`.`TACKA_DNEVNOG_REDA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_OBAVEZA_UPRAVNIK1`
     FOREIGN KEY (`UPRAVNIK_ID`)
-    REFERENCES `mydb`.`UPRAVNIK` (`ID`)
+    REFERENCES `rpo_db`.`UPRAVNIK` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`OBAVEZA_STANA`
+-- Table `rpo_db`.`OBAVEZA_STANA`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`OBAVEZA_STANA` ;
+DROP TABLE IF EXISTS `rpo_db`.`OBAVEZA_STANA` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`OBAVEZA_STANA` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`OBAVEZA_STANA` (
   `iznos` DECIMAL(10,2) NOT NULL,
   `OBAVEZA_ID` INT NOT NULL,
   `STAN_ID` INT NOT NULL,
@@ -424,23 +423,23 @@ CREATE TABLE IF NOT EXISTS `mydb`.`OBAVEZA_STANA` (
   INDEX `fk_OBAVEZA_STANA_STAN1_idx` (`STAN_ID` ) ,
   CONSTRAINT `fk_OBAVEZA_STANA_OBAVEZA1`
     FOREIGN KEY (`OBAVEZA_ID`)
-    REFERENCES `mydb`.`OBAVEZA` (`ID`)
+    REFERENCES `rpo_db`.`OBAVEZA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_OBAVEZA_STANA_STAN1`
     FOREIGN KEY (`STAN_ID`)
-    REFERENCES `mydb`.`STAN` (`ID`)
+    REFERENCES `rpo_db`.`STAN` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`UPLATA`
+-- Table `rpo_db`.`UPLATA`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`UPLATA` ;
+DROP TABLE IF EXISTS `rpo_db`.`UPLATA` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`UPLATA` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`UPLATA` (
   `ID` INT NOT NULL AUTO_INCREMENT,
   `iznos` DECIMAL(10,2) NOT NULL,
   `datum_uplate` DATE NOT NULL,
@@ -454,23 +453,23 @@ CREATE TABLE IF NOT EXISTS `mydb`.`UPLATA` (
   INDEX `fk_UPLATA_OBAVEZA_STANA1_idx` (`OBAVEZA_STANA_OBAVEZA_ID` , `OBAVEZA_STANA_STAN_ID` ) ,
   CONSTRAINT `fk_UPLATA_UPRAVNIK1`
     FOREIGN KEY (`EVIDENTIRAO_UPRAVNIK_ID`)
-    REFERENCES `mydb`.`UPRAVNIK` (`ID`)
+    REFERENCES `rpo_db`.`UPRAVNIK` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_UPLATA_OBAVEZA_STANA1`
     FOREIGN KEY (`OBAVEZA_STANA_OBAVEZA_ID` , `OBAVEZA_STANA_STAN_ID`)
-    REFERENCES `mydb`.`OBAVEZA_STANA` (`OBAVEZA_ID` , `STAN_ID`)
+    REFERENCES `rpo_db`.`OBAVEZA_STANA` (`OBAVEZA_ID` , `STAN_ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `mydb`.`RASHOD`
+-- Table `rpo_db`.`RASHOD`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `mydb`.`RASHOD` ;
+DROP TABLE IF EXISTS `rpo_db`.`RASHOD` ;
 
-CREATE TABLE IF NOT EXISTS `mydb`.`RASHOD` (
+CREATE TABLE IF NOT EXISTS `rpo_db`.`RASHOD` (
   `ID` INT NOT NULL AUTO_INCREMENT,
   `naziv` VARCHAR(150) NOT NULL,
   `iznos` DECIMAL(10,2) NOT NULL,
@@ -488,22 +487,22 @@ CREATE TABLE IF NOT EXISTS `mydb`.`RASHOD` (
   INDEX `fk_RASHOD_UPRAVNIK1_idx` (`EVIDENTIRAO_UPRAVNIK_ID` ) ,
   CONSTRAINT `fk_RASHOD_ZGRADA1`
     FOREIGN KEY (`ZGRADA_ID`)
-    REFERENCES `mydb`.`ZGRADA` (`ID`)
+    REFERENCES `rpo_db`.`ZGRADA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_RASHOD_OBAVEZA1`
     FOREIGN KEY (`OBAVEZA_ID`)
-    REFERENCES `mydb`.`OBAVEZA` (`ID`)
+    REFERENCES `rpo_db`.`OBAVEZA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_RASHOD_PRIJAVA1`
     FOREIGN KEY (`PRIJAVA_ID`)
-    REFERENCES `mydb`.`PRIJAVA` (`ID`)
+    REFERENCES `rpo_db`.`PRIJAVA` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION,
   CONSTRAINT `fk_RASHOD_UPRAVNIK1`
     FOREIGN KEY (`EVIDENTIRAO_UPRAVNIK_ID`)
-    REFERENCES `mydb`.`UPRAVNIK` (`ID`)
+    REFERENCES `rpo_db`.`UPRAVNIK` (`ID`)
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
