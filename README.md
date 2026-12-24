@@ -28,6 +28,27 @@ git checkout develop
    - **Windows (PowerShell / CMD):** `copy .env.example .env`
    - **macOS / Linux:** `cp .env.example .env`
 
+   Pred zagonom aplikacije je potrebno v datoteki `.env` nastaviti
+   spremenljivko `SECRET_KEY`, ki se uporablja za varno podpisovanje
+   uporabniških sej.
+
+   Naključni skrivni ključ lahko generiramo z ukazom (potreben je Python):
+
+   ~~~bash
+   python3 -c "import secrets; print(secrets.token_hex(32))"
+   ~~~
+
+   Generirano vrednost vpišemo v datoteko `.env`:
+
+   ~~~env
+   SECRET_KEY=generirani_skrivni_kljuc
+   ~~~
+
+   Če datoteka `.env` že obstaja, vanjo samo dodamo manjkajočo
+   spremenljivko `SECRET_KEY`.
+
+   Skrivnega ključa in datoteke `.env` ne pošiljamo v Git.
+
 3. Zaženi vse storitve:
 
 ~~~bash

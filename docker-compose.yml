@@ -35,6 +35,7 @@ services:
       DB_USER: ${MYSQL_USER:-rpo_user}
       DB_PASSWORD: ${MYSQL_PASSWORD:-rpo_pass}
       FLASK_DEBUG: "1"
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be configured}
     volumes:
       - ./backend:/app/backend
       - ./frontend:/app/frontend

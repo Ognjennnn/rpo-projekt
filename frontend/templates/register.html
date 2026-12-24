@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Registracija | Upravljanje stavb{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/auth.css') }}">
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <div class="auth-icon">👤</div>
+            <h2>Ustvarite račun</h2>
+            <p>Registrirajte se v sistem za upravljanje stavb.</p>
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('auth.register') }}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+            <div class="mb-3">
+                <label for="first_name" class="form-label">
+                    Ime
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="first_name"
+                       name="first_name"
+                       placeholder="Vnesite ime"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="last_name" class="form-label">
+                    Priimek
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="last_name"
+                       name="last_name"
+                       placeholder="Vnesite priimek"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">
+                    E-poštni naslov
+                </label>
+
+                <input type="email"
+                       class="form-control"
+                       id="email"
+                       name="email"
+                       placeholder="ime@primer.si"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">
+                    Geslo
+                </label>
+
+                <input type="password"
+                       class="form-control"
+                       id="password"
+                       name="password"
+                       placeholder="Najmanj 8 znakov"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="confirm_password" class="form-label">
+                    Potrditev gesla
+                </label>
+
+                <input type="password"
+                       class="form-control"
+                       id="confirm_password"
+                       name="confirm_password"
+                       placeholder="Ponovno vnesite geslo"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="invitation_code" class="form-label">
+                    Koda povabila
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="invitation_code"
+                       name="invitation_code"
+                       placeholder="Vnesite kodo povabila"
+                       required>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary w-100 auth-button">
+                Registracija
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            Že imate račun?
+            <a href="{{ url_for('auth.login') }}">
+                Prijavite se
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

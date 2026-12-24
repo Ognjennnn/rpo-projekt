@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Prijava | Upravljanje stavb{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/auth.css') }}">
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <div class="auth-icon">🏢</div>
+            <h2>Dobrodošli</h2>
+            <p>Prijavite se v svoj uporabniški račun.</p>
+        </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" role="alert">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+    {% endwith %}
+        <form method="POST"
+              action="{{ url_for('auth.login') }}">
+
+            <div class="mb-3">
+                <label for="email" class="form-label">
+                    E-poštni naslov
+                </label>
+
+                <input type="email"
+                       class="form-control"
+                       id="email"
+                       name="email"
+                       placeholder="ime@primer.si"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">
+                    Geslo
+                </label>
+
+                <input type="password"
+                       class="form-control"
+                       id="password"
+                       name="password"
+                       placeholder="Vnesite geslo"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary w-100 auth-button">
+                Prijava
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            Še nimate računa?
+            <a href="{{ url_for('auth.register') }}">
+                Registrirajte se
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
