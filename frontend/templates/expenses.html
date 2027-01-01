@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Pregled stroškov – Upravljanje stavb{% endblock %}
+
+{% macro euros(amount) %}{{ "{:.2f}".format(amount)|replace(".", ",") }} €{% endmacro %}
+
+{% block content %}
+  <h1 class="h2 mb-4">Pregled stroškov</h1>
+  {% if error %}
+    <p class="alert alert-warning" role="alert">{{ error }}</p>
+  {% else %}
+    {% set categories = {
+      "odrzavanje": "Vzdrževanje", "racuni": "Računi", "popravka": "Popravila", "ostalo": "Drugo"
+    } %}
+    <section class="card shadow-sm mb-4" aria-labelledby="expense-heading">
+      <div class="card-body">
+        <h2 class="h5" id="expense-heading">Dodatni stroški stavbe</h2>
+        {% if expenses %}
+          <div class="table-responsive">
+            <table class="table align-middle mb-0" aria-labelledby="expense-heading">
+              <thead>
+                <tr>
+                  <th scope="col">Strošek</th>
+                  <th scope="col">Stavba</th>
+                  <th scope="col">Kategorija</th>
+                  <th scope="col">Datum</th>
+                  <th scope="col">Povezana obveznost</th>
+                  <th scope="col" class="text-end">Znesek</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for expense in expenses %}
+                  <tr>
+                    <th scope="row">{{ expense.name }}</th>
+                    <td>{{ expense.building_name }}</td>
+                    <td>{{ categories[expense.category] }}</td>
+                    <td class="text-nowrap">{{ expense.expense_date.strftime("%d.%m.%Y") }}</td>
+                    <td>{{ expense.charge_name or "—" }}</td>
+                    <td class="text-end text-nowrap">{{ euros(expense.amount) }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-body-secondary mb-0">Ni evidentiranih dodatnih stroškov.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="card shadow-sm mb-4" aria-labelledby="charge-heading">
+      <div class="card-body">
+        <h2 class="h5" id="charge-heading">{{ "Plačila po stanovanjih" if is_manager else "Plačila vašega stanovanja" }}</h2>
+        {% if charges %}
+          <div class="table-responsive">
+            <table class="table align-middle mb-0" aria-labelledby="charge-heading">
+              <thead>
+                <tr>
+                  <th scope="col">Obveznost</th>
+                  <th scope="col">Stavba</th>
+                  <th scope="col">Stanovanje</th>
+                  <th scope="col">Rok plačila</th>
+                  <th scope="col" class="text-end">Znesek</th>
+                  <th scope="col" class="text-end">Plačano</th>
+                  <th scope="col" class="text-end">Za plačilo</th>
+                  <th scope="col">Stanje</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for charge in charges %}
+                  <tr>
+                    <th scope="row">{{ charge.name }}</th>
+                    <td>{{ charge.building_name }}</td>
+                    <td>{{ charge.apartment_number }}</td>
+                    <td class="text-nowrap">{{ charge.due_date.strftime("%d.%m.%Y") }}</td>
+                    <td class="text-end text-nowrap">{{ euros(charge.amount) }}</td>
+                    <td class="text-end text-nowrap">{{ euros(charge.paid) }}</td>
+                    <td class="text-end text-nowrap">{{ euros(charge.outstanding) }}</td>
+                    <td>
+                      {% if not charge.outstanding %}
+                        <span class="badge text-bg-success">Plačano</span>
+                      {% elif charge.paid > 0 %}
+                        <span class="badge text-bg-warning">Delno plačano</span>
+                      {% else %}
+                        <span class="badge text-bg-danger">Neplačano</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-body-secondary mb-0">Ni evidentiranih obveznosti za plačilo.</p>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

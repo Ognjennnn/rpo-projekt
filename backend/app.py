@@ -1,5 +1,6 @@
 import os
 from flask import Flask
+from routes.expenses import expenses_bp
 from routes.main import main_bp
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -11,6 +12,7 @@ app = Flask(
 app.secret_key = os.getenv("SECRET_KEY", "dev-secret-key")
 
 # Registracija modula (svaki član doda 1 liniju za svoj Blueprint)
+app.register_blueprint(expenses_bp)
 app.register_blueprint(main_bp)
 
 if __name__ == "__main__":
